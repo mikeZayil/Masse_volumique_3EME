@@ -700,7 +700,12 @@ document.getElementById("btnEnvoi").addEventListener("click", function(){
       nom: pdfNom, pdf: pdfB64
     })
   }).then(function(rep){ return rep.text(); })
-    .then(function(){
+    .then(function(texte){
+      // Le script répond toujours, même en cas d'erreur : on lit sa réponse
+      // pour ne pas afficher « envoyé » quand rien n'a été enregistré.
+      var rep = {};
+      try { rep = JSON.parse(texte); } catch(e){ rep = {ok:false, erreur:"réponse illisible : " + String(texte).slice(0,120)}; }
+      if(!rep.ok){ throw new Error(rep.erreur || "réponse sans confirmation"); }
       r.className = "retour bon";
       r.textContent = "Travail envoyé. Montre cet écran à ton professeur.";
       bouton.disabled = false;
