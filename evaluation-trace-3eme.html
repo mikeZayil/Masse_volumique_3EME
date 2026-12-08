@@ -710,9 +710,10 @@ document.getElementById("btnEnvoi").addEventListener("click", function(){
       r.textContent = "Travail envoyé. Montre cet écran à ton professeur.";
       bouton.disabled = false;
     })
-    .catch(function(){
+    .catch(function(err){
       r.className = "retour faux";
-      r.textContent = "L'envoi a échoué. Enregistre le PDF avec le bouton ci-dessous et préviens ton professeur.";
+      var detail = (err && err.message) ? " (détail : " + err.message + ")" : "";
+      r.textContent = "L'envoi a échoué" + detail + ". Enregistre le PDF avec le bouton ci-dessous et préviens ton professeur.";
       bouton.disabled = false;
     });
 });
