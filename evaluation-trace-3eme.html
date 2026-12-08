@@ -630,7 +630,8 @@ function construirePdf(pages){
   return {blob: new Blob([oct], {type:"application/pdf"}), brut: pdf};
 }
 function enBase64(brut){
-  var bout = 8192, morceaux = [];
+  // Taille de bloc multiple de 3 : sinon le « = » de remplissage tomberait au milieu de la chaîne.
+  var bout = 8190, morceaux = [];
   for(var i=0;i<brut.length;i+=bout) morceaux.push(brut.slice(i, i+bout));
   return morceaux.map(function(m){ return btoa(m); }).join("") ;
 }
